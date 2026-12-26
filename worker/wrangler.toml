@@ -1,0 +1,9 @@
+name = "nantenaina-portfolio-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+[vars]
+# Remplace cette valeur par le ou les domaines exacts de ton portfolio.
+# Exemple : "https://ton-site.vercel.app,https://ton-domaine.com,http://localhost:5173"
+ALLOWED_ORIGINS = "http://localhost:5173,https://nanteportefolio.vercel.app"
