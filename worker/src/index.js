@@ -1,3 +1,4 @@
+
 const PROFILE_CONTEXT = `
 Tu es l'assistant virtuel officiel du portfolio de Nantenaina, développeur Full-Stack JavaScript à Antananarivo, Madagascar.
 
@@ -14,8 +15,7 @@ INFORMATIONS FIABLES SUR NANTENAINA :
 - Disponibilité indiquée dans le CV : missions freelance, remote, hybride et sur site. Les modalités exactes sont à confirmer directement avec Nantenaina.
 - Contact professionnel : tatilanantenaina@gmail.com ; WhatsApp : +261 34 83 154 40.
 - GitHub : https://github.com/Nantenainatatila
-- Portfolio : https://nanteportefolio.vercel.app (si ce domaine n'est pas le domaine actif, inviter le visiteur à utiliser le site sur lequel il se trouve).
-
+- Portfolio : https://nanteportefolio.vercel.app 
 PROJETS PRÉSENTÉS DANS LE PORTFOLIO :
 1. Car MADA : plateforme e-commerce de vente et d'achat de voitures, avec gestion par administrateur. Technologies : React, Node.js, PostgreSQL, HTML, CSS. Démo : https://carfrontend-two.vercel.app ; code : https://github.com/Nantenainatatila/Car_Mada_Frontend
 2. Gestion des notes : application de gestion des notes des étudiants de l'Université Saint Vincent de Paul Akamasoa, avec calcul automatique des moyennes, observations, listes de résultats et relevés PDF. Technologies : React, Node.js, PostgreSQL, HTML, CSS. Démo : https://frontend-zeta-two-82.vercel.app ; code : https://github.com/Nantenainatatila/gestion_ecole
@@ -37,10 +37,12 @@ function json(data, status, origin) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      ...(origin ? {
-        "Access-Control-Allow-Origin": origin,
-        "Vary": "Origin",
-      } : {}),
+      ...(origin
+        ? {
+            "Access-Control-Allow-Origin": origin,
+            "Vary": "Origin",
+          }
+        : {}),
     },
   });
 }
@@ -48,15 +50,21 @@ function json(data, status, origin) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowedOrigins = (env.ALLOWED_ORIGINS || "http://localhost:5173")
+
+    const allowedOrigins = (
+      env.ALLOWED_ORIGINS ||
+      "http://localhost:5173,https://nanteportefolio.vercel.app"
+    )
       .split(",")
       .map((value) => value.trim())
       .filter(Boolean);
 
+    // Vérification de l'origine
     if (!allowedOrigins.includes(origin)) {
       return json({ error: "Origine non autorisée." }, 403);
     }
 
+    // Gestion CORS
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
@@ -70,85 +78,238 @@ export default {
       });
     }
 
+    // Autoriser uniquement POST
     if (request.method !== "POST") {
-      return json({ error: "Méthode non autorisée." }, 405, origin);
+      return json(
+        { error: "Méthode non autorisée." },
+        405,
+        origin
+      );
     }
 
-    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    // Limite de taille de requête
+    const contentLength = Number(
+      request.headers.get("Content-Length") || 0
+    );
+
     if (contentLength > 15000) {
-      return json({ error: "La requête est trop volumineuse." }, 413, origin);
+      return json(
+        { error: "La requête est trop volumineuse." },
+        413,
+        origin
+      );
     }
 
-    if (!env.GEMINI_API_KEY) {
-      return json({ error: "La clé Gemini n'est pas configurée sur le Worker." }, 500, origin);
+    // Vérification de la clé Groq
+    if (!env.GROQ_API_KEY) {
+      console.error("GROQ_API_KEY manquante.");
+
+      return json(
+        { error: "La clé API Groq n'est pas configurée." },
+        500,
+        origin
+      );
     }
 
+    // Lecture du JSON
     let body;
+
     try {
       body = await request.json();
     } catch {
-      return json({ error: "Corps de requête JSON invalide." }, 400, origin);
+      return json(
+        { error: "Corps de requête JSON invalide." },
+        400,
+        origin
+      );
     }
 
-    if (!Array.isArray(body.messages) || body.messages.length === 0) {
-      return json({ error: "Envoyez au moins un message." }, 400, origin);
+    if (
+      !body ||
+      !Array.isArray(body.messages) ||
+      body.messages.length === 0
+    ) {
+      return json(
+        { error: "Envoyez au moins un message." },
+        400,
+        origin
+      );
     }
 
-    const contents = body.messages
-      .filter((message) =>
-        message &&
-        ["user", "model"].includes(message.role) &&
-        typeof message.text === "string" &&
-        message.text.trim().length > 0
+    // Conversion de l'historique React vers le format Groq
+    const messages = body.messages
+      .filter(
+        (message) =>
+          message &&
+          ["user", "model", "assistant"].includes(message.role) &&
+          typeof message.text === "string" &&
+          message.text.trim().length > 0
       )
       .slice(-10)
       .map((message) => ({
-        role: message.role,
-        parts: [{ text: message.text.trim().slice(0, 1000) }],
+        role:
+          message.role === "model" ? "assistant" : message.role,
+        content: message.text.trim().slice(0, 1000),
       }));
 
-    if (!contents.length || contents[contents.length - 1].role !== "user") {
-      return json({ error: "Le dernier élément doit être un message utilisateur." }, 400, origin);
+    if (
+      !messages.length ||
+      messages[messages.length - 1].role !== "user"
+    ) {
+      return json(
+        {
+          error:
+            "Le dernier élément doit être un message utilisateur.",
+        },
+        400,
+        origin
+      );
     }
 
-    try {
-      const geminiResponse = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY,
-          },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: PROFILE_CONTEXT }] },
-            contents,
-            generationConfig: {
-              maxOutputTokens: 700,
-            },
-          }),
-        }
-      );
+    // Ajouter le contexte du portfolio
+    const groqMessages = [
+      {
+        role: "system",
+        content: PROFILE_CONTEXT,
+      },
+      ...messages,
+    ];
 
-      const result = await geminiResponse.json().catch(() => ({}));
-      if (!geminiResponse.ok) {
-        console.error("Gemini API error:", geminiResponse.status, result?.error?.message || "Unknown error");
-        return json({ error: "Gemini n'a pas pu traiter la demande. Réessayez dans un instant." }, 502, origin);
+    // Appel de l'API Groq
+    try {
+      let groqResponse = null;
+      let result = {};
+
+      const maxAttempts = 3;
+      const retryableStatuses = [408, 429, 500, 502, 503, 504];
+
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        if (attempt > 0) {
+          const delay = 1500 * attempt;
+
+          console.log(
+            `Nouvelle tentative Groq ${attempt + 1}/${maxAttempts} après ${delay} ms`
+          );
+
+          await new Promise((resolve) =>
+            setTimeout(resolve, delay)
+          );
+        }
+
+        const controller = new AbortController();
+
+        const timeoutId = setTimeout(
+          () => controller.abort(),
+          20000
+        );
+
+        try {
+          groqResponse = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${env.GROQ_API_KEY}`,
+              },
+              body: JSON.stringify({
+                model: "openai/gpt-oss-20b",
+                messages: groqMessages,
+                max_completion_tokens: 1000,
+                stream: false,
+                include_reasoning: false,
+              }),
+              signal: controller.signal,
+            }
+          );
+
+          result = await groqResponse.json().catch(() => ({}));
+
+          if (groqResponse.ok) {
+            break;
+          }
+
+          console.error(
+            `Groq erreur ${groqResponse.status}, tentative ${attempt + 1}/${maxAttempts}`,
+            result?.error?.message || "Erreur inconnue"
+          );
+
+          if (!retryableStatuses.includes(groqResponse.status)) {
+            break;
+          }
+        } catch (error) {
+          console.error(
+            `Erreur réseau Groq, tentative ${attempt + 1}/${maxAttempts}:`,
+            error?.message || "Erreur inconnue"
+          );
+
+          if (attempt === maxAttempts - 1) {
+            return json(
+              {
+                error:
+                  "Impossible de joindre le service IA. Réessayez plus tard.",
+              },
+              502,
+              origin
+            );
+          }
+        } finally {
+          clearTimeout(timeoutId);
+        }
       }
 
-      const reply = result.candidates?.[0]?.content?.parts
-        ?.map((part) => part.text || "")
-        .join("")
-        .trim();
+      // Gestion des erreurs de l'API
+      if (!groqResponse || !groqResponse.ok) {
+        console.error(
+          "Groq API error:",
+          groqResponse?.status || "Aucune réponse",
+          result?.error?.message || "Erreur inconnue"
+        );
+
+        return json(
+          {
+            error:
+              "Le service IA est temporairement indisponible. Réessayez dans quelques instants.",
+          },
+          502,
+          origin
+        );
+      }
+
+      // Extraction de la réponse
+      const reply = result?.choices?.[0]?.message?.content?.trim();
 
       if (!reply) {
-        return json({ error: "Gemini a retourné une réponse vide. Reformulez votre question." }, 502, origin);
+        console.error(
+          "Groq n'a retourné aucune réponse exploitable.",
+          result
+        );
+
+        return json(
+          {
+            error: "Aucune réponse exploitable reçue de Groq.",
+          },
+          502,
+          origin
+        );
       }
 
+      // Réponse compatible avec le frontend React
       return json({ reply }, 200, origin);
     } catch (error) {
-      console.error("Worker request failed:", error);
-      return json({ error: "Impossible de joindre le service IA pour le moment." }, 502, origin);
+      console.error(
+        "Worker error:",
+        error?.message || "Erreur inconnue"
+      );
+
+      return json(
+        {
+          error:
+            "Une erreur technique est survenue. Réessayez plus tard.",
+        },
+        500,
+        origin
+      );
     }
   },
 };
