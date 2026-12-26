@@ -10,6 +10,15 @@ export const projects = [
     images: [1,2,3,4,5,6].map((n) => `image${n}project3.webp`)
   },
   {
+    title: "Portail web",
+    description: "C'est un portail web de gestion pour les applications web du Ministère de l'Emploi, du Travail et de la Fonction Publique",
+    tech: ["HTML","CSS","React", "Node.js", "PostgreSQL", "Docker"],
+    link: "https://github.com/Nantenainatatila/mtefop-portal",
+    image: "image1project4.png",
+    demo: "",
+    images: [1,2,3,4,5,6,7,8,9,10].map((n) => `image${n}project4.png`)
+  },
+  {
     title: "Gestion des notes",
     description: "Ce projet sert à gérer tous les notes des étudiants dans l'Université Saint Vincent de Paul AKAMASOA avec calcules des moyennes automatiques, les observations ainsi que la génération automatique des listes pour chaque resultats et un relevé des notes pour chaque étudiant en pdf",
     tech: ["HTML","CSS","React", "Node.js", "PostgreSQL", "Neon db", "Vercel"],

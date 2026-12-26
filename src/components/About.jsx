@@ -2,11 +2,10 @@ import "./About.css";
 import Reveal from "./Reveal";
 
 const facts = [
-  { label: "Formation", value: "Licence en informatique" },
+  { label: "Formation", value: "Licence en informatique (Université Saint Vincent de Paul AKAMASOA)" },
   { label: "Localisation", value: "Antananarivo, Madagascar" },
   { label: "Langues", value: "Français, Malgache, Anglais" },
   { label: "Disponibilité", value: "Stage, alternance ou freelance" },
-  
 ];
 
 export default function About() {
@@ -37,7 +36,6 @@ export default function About() {
               <dd>{f.value}</dd>
             </div>
             </Reveal>
-            
           ))}
         </dl>
       </div>
