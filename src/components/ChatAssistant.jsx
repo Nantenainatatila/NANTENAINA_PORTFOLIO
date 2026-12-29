@@ -127,7 +127,7 @@ export default function ChatAssistant() {
               <span className="chat-header__avatar"><Bot size={23} /></span>
               <span>
                 <strong>Assistant de Nantenaina</strong>
-                <small><span className="chat-status-dot" /> En ligne avec Gemini</small>
+                <small><span className="chat-status-dot" /> En ligne </small>
               </span>
             </div>
             <button className="chat-icon-button" type="button" onClick={() => setIsOpen(false)} aria-label="Fermer le chat">
