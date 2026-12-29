@@ -11,13 +11,7 @@ import InstallPrompt from "./components/InstallPrompt";
 import "./index.css";
 
 export default function App () {
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved;
-    return window.matchMedia("(prefers-color-scheme: dark").matches
-      ? "dark"
-      : "ligth";
-  });
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
