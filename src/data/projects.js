@@ -1,48 +1,8 @@
 // src/data/projects.js
 export const projects = [
   {
-    title: "Car MADA",
-    description: "C'est une plateforme e-commerce pour la vente et l'achat de voitures, gérée par un administrateur",
-    tech: ["HTML","CSS","React", "Node.js", "PostgreSQL", "Neon db", "Vercel"],
-    link: "https://github.com/Nantenainatatila/Car_Mada_Frontend",
-    image: "image1project3.webp",
-    demo: "https://carfrontend-two.vercel.app",
-    images: [
-      {
-        src: "image1project3.webp",
-        titre: "Catalogue des voitures",
-        texte: "Recherche, filtre par marque, prix en Ariary, likes et commentaires.",
-      },
-      {
-        src: "image2project3.webp",
-        titre: "Statistiques (administrateur)",
-        texte: "Clients, voitures et commandes en un coup d'œil, avec les modèles les plus commandés, aimés et commentés.",
-      },
-      {
-        src: "image3project3.webp",
-        titre: "Fiche voiture et commande",
-        texte: "Détails du véhicule et envoi d'une commande avec un message facultatif au vendeur.",
-      },
-      {
-        src: "image4project3.webp",
-        titre: "Publication des voitures",
-        texte: "L'administrateur publie une annonce avec photo, puis la modifie ou la supprime.",
-      },
-      {
-        src: "image5project3.webp",
-        titre: "Commandes et messagerie",
-        texte: "Changement du statut d'une commande et discussion entre le client et l'administrateur.",
-      },
-      {
-        src: "image6project3.webp",
-        titre: "Profil utilisateur",
-        texte: "Modification du nom et de la photo de profil, et déconnexion.",
-      },
-    ]
-  },
-  {
     title: "Portail web",
-    description: "C'est un portail web de gestion pour les applications web du Ministère de l'Emploi, du Travail et de la Fonction Publique",
+    description: "C'est un portail web de gestion pour les applications web du Ministère du Travail, de l'Emploi et de la Fonction Publique",
     tech: ["HTML","CSS","React", "Node.js", "PostgreSQL", "Docker"],
     link: "https://github.com/Nantenainatatila/mtefop-portal",
     image: "image1project4.png",
@@ -97,6 +57,46 @@ export const projects = [
         src: "image10project4.png",
         titre: "Application déployée",
         texte: "Exemple : le service d'équivalence des diplômes, mis en ligne depuis le portail.",
+      },
+    ]
+  },
+  {
+    title: "Car MADA",
+    description: "C'est une plateforme e-commerce pour la vente et l'achat de voitures, gérée par un administrateur",
+    tech: ["HTML","CSS","React", "Node.js", "PostgreSQL", "Neon db", "Vercel"],
+    link: "https://github.com/Nantenainatatila/Car_Mada_Frontend",
+    image: "image1project3.webp",
+    demo: "https://carfrontend-two.vercel.app",
+    images: [
+      {
+        src: "image1project3.webp",
+        titre: "Catalogue des voitures",
+        texte: "Recherche, filtre par marque, prix en Ariary, likes et commentaires.",
+      },
+      {
+        src: "image2project3.webp",
+        titre: "Statistiques (administrateur)",
+        texte: "Clients, voitures et commandes en un coup d'œil, avec les modèles les plus commandés, aimés et commentés.",
+      },
+      {
+        src: "image3project3.webp",
+        titre: "Fiche voiture et commande",
+        texte: "Détails du véhicule et envoi d'une commande avec un message facultatif au vendeur.",
+      },
+      {
+        src: "image4project3.webp",
+        titre: "Publication des voitures",
+        texte: "L'administrateur publie une annonce avec photo, puis la modifie ou la supprime.",
+      },
+      {
+        src: "image5project3.webp",
+        titre: "Commandes et messagerie",
+        texte: "Changement du statut d'une commande et discussion entre le client et l'administrateur.",
+      },
+      {
+        src: "image6project3.webp",
+        titre: "Profil utilisateur",
+        texte: "Modification du nom et de la photo de profil, et déconnexion.",
       },
     ]
   },

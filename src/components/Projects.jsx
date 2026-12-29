@@ -5,15 +5,7 @@ import TechTag from "./TechTag";
 import ProjectGallery from "./ProjectGallery";
 
 export default function Projects() {
-  const [affiche, setAffiche] = useState([]);
   const [galerie, setGalerie] = useState(null); // projet dont la galerie est ouverte
-  const basculer = (title) => {
-    setAffiche((liste) => 
-      liste.includes(title)
-        ? liste.filter((t) => t !== title)
-        : [...liste, title]
-    );
-  };
 
   return (
     <section id="projects" className="section">
@@ -25,7 +17,6 @@ export default function Projects() {
 
         <div className="projects__grid">
           {projects.map((p) => {
-            const estAffiche = affiche.includes(p.title);
             return (
               <article key={p.title} className="project">
               <h3 className="project__title">{p.title}</h3>
@@ -45,7 +36,7 @@ export default function Projects() {
                   <span className="project__photo-count">{p.images.length} captures</span>
                 )}
               </button>
-              <br />
+              <p className="project__desc">{p.description}</p>
               <ul className="project__tech">
                 {p.tech.map((t) => (
                   <li key={t}>
@@ -62,15 +53,10 @@ export default function Projects() {
                 )}
                 {p.demo && (
                   <a href={p.demo} target="_blank" rel="noreferrer">
-                   Demonstration
+                   Démonstration
                   </a>
                 )}
-                
-                  <button onClick ={() => basculer(p.title)} target="_blank" rel="noreferrer" className="btn btn--outline">
-                    {estAffiche? "Voir moins" : "Voir plus"}
-                  </button>
               </div>
-              {estAffiche? <p className="project__desc">{p.description} </p>: ""}
               
             </article>
             );
