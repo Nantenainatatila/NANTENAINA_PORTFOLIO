@@ -53,5 +53,3 @@
 
 /* Espace entre « À propos » et le haut */
 #about { padding-top: 2.5rem; }
-/* Fondu sans glissement : sinon l’espace est faussé au premier clic sur le menu */
-.reveal:has(> #about) { transform: none; }

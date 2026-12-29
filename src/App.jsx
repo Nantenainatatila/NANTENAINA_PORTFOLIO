@@ -5,7 +5,6 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Hero from "./components/Hero";
 import Competences from "./components/Competences";
-import Reveal from "./components/Reveal";
 import BackToTop from "./components/BackToTop";
 import ChatAssistant from "./components/ChatAssistant";
 import InstallPrompt from "./components/InstallPrompt";
@@ -33,18 +32,10 @@ export default function App () {
       <main>
         <Hero />
         
-        <Reveal>
-          <About />
-        </Reveal>
-        <Reveal>
-          <Competences />
-        </Reveal>
-        <Reveal>
-          <Projects />
-        </Reveal>
-        <Reveal>
-          <Contact />
-        </Reveal>
+        <About />
+        <Competences />
+        <Projects />
+        <Contact />
         
       </main>
       <footer>

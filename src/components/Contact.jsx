@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./Contact.css";
 import Reveal from "./Reveal";
@@ -74,11 +73,13 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <h2 className="section__title">Contact</h2>
+        <Reveal><h2 className="section__title">Contact</h2></Reveal>
 
-        <p className="section__subtitle">
+        <Reveal>
+          <p className="section__subtitle">
           Un projet ? Une question ? Écrivez-moi, je réponds rapidement.
         </p>
+        </Reveal>
 
         <div className="contact__layout">
 

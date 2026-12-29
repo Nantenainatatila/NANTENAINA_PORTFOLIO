@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 import "./Projects.css";
 import { projects } from "../data/projects";
 import { useState } from "react";
@@ -10,15 +11,18 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <h2 className="section__title">Projets</h2>
-        <p className="section__subtitle">
+        <Reveal><h2 className="section__title">Projets</h2></Reveal>
+        <Reveal>
+          <p className="section__subtitle">
           Ce que j'ai réalisé.
         </p>
+        </Reveal>
 
         <div className="projects__grid">
-          {projects.map((p) => {
+          {projects.map((p, i) => {
             return (
-              <article key={p.title} className="project">
+              <Reveal key={p.title} delay={(i % 2) * 150}>
+              <article className="project">
               <h3 className="project__title">{p.title}</h3>
               
               <button
@@ -59,6 +63,7 @@ export default function Projects() {
               </div>
               
             </article>
+              </Reveal>
             );
           })}
         </div>

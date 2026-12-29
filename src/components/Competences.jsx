@@ -14,10 +14,12 @@ export default function Competences() {
   return (
     <section id="competences" className="section">
       <div className="container">
-        <h2 className="section__title">Compétences</h2>
-        <p className="section__subtitle">
+        <Reveal><h2 className="section__title">Compétences</h2></Reveal>
+        <Reveal>
+          <p className="section__subtitle">
           Les technologies que j'utilise au quotidien.
         </p>
+        </Reveal>
 
         <div className="skills__grid">
           {groups.map((g) => (
