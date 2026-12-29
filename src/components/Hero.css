@@ -100,7 +100,7 @@
 }
 .btn--primary { background: var(--button); color: #fff; }
 .btn--outline { background: var(--button); color: #fff;  }
-.btn--ghost { background: var(--card); color: var(--text); }
+.btn--ghost { background: var(--card); color: var(--text); border-color: var(--accent); }
 .btn:hover { transform: translateY(-2px); }
 .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
@@ -193,16 +193,6 @@
 
 @media (min-width: 480px) {
   .hero__buttons { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-}
-
-/* ---------- Téléphone : le bandeau reste collé en bas de l'écran ---------- */
-@media (max-width: 767px) {
-  .hero__marquee {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    margin-top: 2rem;
-  }
 }
 
 /* ---------- Tablette et ordinateur ---------- */

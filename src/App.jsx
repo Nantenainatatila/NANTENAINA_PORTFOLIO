@@ -8,6 +8,7 @@ import Competences from "./components/Competences";
 import Reveal from "./components/Reveal";
 import BackToTop from "./components/BackToTop";
 import ChatAssistant from "./components/ChatAssistant";
+import InstallPrompt from "./components/InstallPrompt";
 import "./index.css";
 
 export default function App () {
@@ -51,6 +52,7 @@ export default function App () {
       </footer>
       <BackToTop />
       <ChatAssistant />
+      <InstallPrompt />
     </>
   );
 }

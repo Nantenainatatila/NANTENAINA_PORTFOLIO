@@ -22,15 +22,40 @@ export default function ChatAssistant() {
       text: "Bonjour ! Je suis l'assistant de Nantenaina. Je peux vous présenter son parcours, ses projets et ses compétences, ou répondre à des questions techniques sur le développement web. Que souhaitez-vous savoir ?",
     },
   ]);
-  const endRef = useRef(null);
+  const messagesRef = useRef(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    const box = messagesRef.current;
+    box?.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
   }, [messages, isLoading, isOpen]);
 
   useEffect(() => {
-    if (isOpen) inputRef.current?.focus();
+    // Sur téléphone, on attend que le visiteur touche le champ avant d'ouvrir le clavier
+    if (isOpen && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
+  }, [isOpen]);
+
+  // Téléphone : le panneau suit la zone réellement visible quand le clavier s'affiche
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!isOpen || !view) return;
+    const root = document.documentElement;
+    const update = () => {
+      const keyboard = Math.max(0, window.innerHeight - view.height - view.offsetTop);
+      root.style.setProperty("--chat-height", `${view.height}px`);
+      root.style.setProperty("--chat-bottom", `${keyboard}px`);
+      const box = messagesRef.current;
+      if (box) box.scrollTop = box.scrollHeight;
+    };
+    update();
+    view.addEventListener("resize", update);
+    view.addEventListener("scroll", update);
+    return () => {
+      view.removeEventListener("resize", update);
+      view.removeEventListener("scroll", update);
+      root.style.removeProperty("--chat-height");
+      root.style.removeProperty("--chat-bottom");
+    };
   }, [isOpen]);
 
   async function sendMessage(value = input) {
@@ -109,7 +134,7 @@ export default function ChatAssistant() {
             </button>
           </header>
 
-          <div className="chat-messages" aria-label="Conversation">
+          <div className="chat-messages" aria-label="Conversation" ref={messagesRef}>
             <div className="chat-intro"><Sparkles size={14} /> Posez-moi vos questions</div>
             {messages.map((message, index) => (
               <div className={`chat-message chat-message--${message.role}`} key={`${index}-${message.role}`}>
@@ -131,7 +156,6 @@ export default function ChatAssistant() {
                 ))}
               </div>
             )}
-            <div ref={endRef} />
           </div>
 
           <form className="chat-form" onSubmit={handleSubmit}>

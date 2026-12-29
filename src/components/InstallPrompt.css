@@ -1,0 +1,24 @@
+.install {
+  position: fixed;
+  top: 4.5rem; /* sous la barre de navigation */
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: 0.75rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.install img { border-radius: 10px; }
+.install__text { flex: 1; display: flex; flex-direction: column; font-size: 0.85rem; line-height: 1.4; }
+.install__text strong { font-size: 0.95rem; }
+.install button { border: 0; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.install__ok { padding: 0.55rem 0.9rem; color: #fff; background: var(--button); }
+.install__close { padding: 0.4rem; color: var(--text); background: transparent; }
