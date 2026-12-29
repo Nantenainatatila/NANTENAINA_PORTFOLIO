@@ -4,6 +4,7 @@ import { projects } from "../data/projects";
 import { useState } from "react";
 import TechTag from "./TechTag";
 import ProjectGallery from "./ProjectGallery";
+import ProjectCover from "./ProjectCover";
 
 export default function Projects() {
   const [galerie, setGalerie] = useState(null); // projet dont la galerie est ouverte
@@ -31,11 +32,7 @@ export default function Projects() {
                 onClick={() => setGalerie(p)}
                 aria-label={`Voir les captures du projet ${p.title}`}
               >
-                <img
-                  className="project__photo"
-                  src={p.image}
-                  alt=""
-                />
+                <ProjectCover images={p.images} debut={p.image} />
                 {p.images?.length > 0 && (
                   <span className="project__photo-count">{p.images.length} captures</span>
                 )}

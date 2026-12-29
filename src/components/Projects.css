@@ -88,3 +88,9 @@
   background: rgba(31, 41, 55, 0.85);
   border-radius: 999px;
 }
+
+
+/* Défilement des captures : fondu entre deux images */
+.project__cover { display: block; }
+.project__photo-btn .project__photo { animation: cover-in 0.6s ease; }
+@keyframes cover-in { from { opacity: 0.2; } to { opacity: 1; } }
