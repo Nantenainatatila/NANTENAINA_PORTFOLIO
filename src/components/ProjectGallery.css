@@ -28,6 +28,22 @@
   cursor: pointer;
 }
 
+/* Image + description : empilées sur mobile, côte à côte sur grand écran */
+.gallery__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.gallery__info {
+  max-height: 30vh;
+  overflow-y: auto;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+.gallery__info h3 { margin: 0 0 0.4rem; font-size: 1.1rem; color: var(--accent); }
+.gallery__info p { margin: 0; line-height: 1.6; }
+
 /* Zone de l'image : flèches de chaque côté */
 .gallery__stage {
   position: relative;
@@ -119,6 +135,15 @@
 @media (min-width: 1000px) {
   .gallery__stage { padding-inline: 6rem; }
   .gallery__close { top: 1rem; right: 1rem; }
+  .gallery__body { flex-direction: row; }
+  .gallery__stage { min-width: 0; }
+  .gallery__info {
+    flex: 0 0 18rem;
+    align-self: center;
+    max-height: 100%;
+    padding: 1rem 1.5rem 1rem 0;
+    text-align: left;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

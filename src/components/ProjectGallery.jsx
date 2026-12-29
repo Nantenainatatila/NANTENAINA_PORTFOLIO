@@ -9,6 +9,7 @@ export default function ProjectGallery({ title, images, startIndex = 0, onClose 
   const touchX = useRef(null);
   const thumbsRef = useRef(null);
   const total = images.length;
+  const courante = images[index];
 
   const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), []);
   const next = useCallback(() => setIndex((i) => Math.min(i + 1, total - 1)), [total]);
@@ -55,42 +56,53 @@ export default function ProjectGallery({ title, images, startIndex = 0, onClose 
         <FiX />
       </button>
 
-      <div
-        className="gallery__stage"
-        onClick={(e) => e.stopPropagation()}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-      >
-        <button
-          className="gallery__arrow gallery__arrow--prev"
-          onClick={prev}
-          disabled={index === 0}
-          aria-label="Image précédente"
+      <div className="gallery__body">
+        <div
+          className="gallery__stage"
+          onClick={(e) => e.stopPropagation()}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
-          <FiChevronLeft />
-        </button>
+          <button
+            className="gallery__arrow gallery__arrow--prev"
+            onClick={prev}
+            disabled={index === 0}
+            aria-label="Image précédente"
+          >
+            <FiChevronLeft />
+          </button>
 
-        <img
-          key={index}
-          className="gallery__image"
-          src={images[index]}
-          alt={`${title} - capture ${index + 1}`}
-        />
+          <img
+            key={index}
+            className="gallery__image"
+            src={courante.src}
+            alt={`${title} - ${courante.titre}`}
+          />
 
-        <button
-          className="gallery__arrow gallery__arrow--next"
-          onClick={next}
-          disabled={index === total - 1}
-          aria-label="Image suivante"
+          <button
+            className="gallery__arrow gallery__arrow--next"
+            onClick={next}
+            disabled={index === total - 1}
+            aria-label="Image suivante"
+          >
+            <FiChevronRight />
+          </button>
+        </div>
+
+        <aside
+          className="gallery__info"
+          aria-live="polite"
+          onClick={(e) => e.stopPropagation()}
         >
-          <FiChevronRight />
-        </button>
+          <h3>{courante.titre}</h3>
+          <p>{courante.texte}</p>
+        </aside>
       </div>
 
       <div className="gallery__footer" onClick={(e) => e.stopPropagation()}>
         <p className="gallery__count">{index + 1} sur {total}</p>
         <div className="gallery__thumbs" ref={thumbsRef}>
-          {images.map((src, i) => (
+          {images.map(({ src }, i) => (
             <button
               key={src}
               className={`gallery__thumb ${i === index ? "is-active" : ""}`}
