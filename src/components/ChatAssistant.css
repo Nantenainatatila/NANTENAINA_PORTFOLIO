@@ -445,3 +445,10 @@
 .chat-bubble pre { padding: 0.7em; overflow-x: auto; white-space: pre; color: #e5e7eb; background: #11161d; border-radius: 8px; font-size: 0.85em; }
 .chat-bubble code { font-family: ui-monospace, Consolas, monospace; }
 .chat-bubble.chat-typing { display: flex; }
+
+/* Arborescence : un style de marqueur par niveau */
+.chat-bubble li > ul, .chat-bubble li > ol, .chat-bubble li > p { margin: 0.3em 0 0; }
+.chat-bubble ol { list-style: decimal; }
+.chat-bubble ul ul, .chat-bubble ol ul { list-style: circle; }
+.chat-bubble ul ul ul, .chat-bubble ol ul ul { list-style: square; }
+.chat-bubble ol ol { list-style: lower-alpha; }
