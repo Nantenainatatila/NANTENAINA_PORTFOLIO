@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import FormattedText from "./FormattedText";
 import "./ChatAssistant.css";
 
 const API_URL = import.meta.env.VITE_CHAT_API_URL;
@@ -139,13 +140,15 @@ export default function ChatAssistant() {
             {messages.map((message, index) => (
               <div className={`chat-message chat-message--${message.role}`} key={`${index}-${message.role}`}>
                 {message.role === "model" && <span className="chat-message__avatar"><Bot size={16} /></span>}
-                <p>{message.text}</p>
+                <div className="chat-bubble">
+                  {message.role === "model" ? <FormattedText text={message.text} /> : message.text}
+                </div>
               </div>
             ))}
             {isLoading && (
               <div className="chat-message chat-message--model">
                 <span className="chat-message__avatar"><Bot size={16} /></span>
-                <p className="chat-typing"><i /><i /><i /></p>
+                <p className="chat-bubble chat-typing"><i /><i /><i /></p>
               </div>
             )}
             {error && <p className="chat-error" role="alert">{error}</p>}

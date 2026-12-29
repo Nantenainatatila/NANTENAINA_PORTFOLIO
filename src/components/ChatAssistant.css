@@ -130,7 +130,7 @@
   gap: 11px;
   margin: 18px 0;
 }
-.chat-message p {
+.chat-message .chat-bubble {
   max-width: 88%;
   margin: 0;
   padding: 16px 18px;
@@ -142,7 +142,7 @@
   overflow-wrap: anywhere;
 }
 .chat-message--user { justify-content: flex-end; }
-.chat-message--user p {
+.chat-message--user .chat-bubble {
   color: #fff;
   background: #176c25;
   border-radius: 17px 17px 5px 17px;
@@ -262,7 +262,7 @@
     width: min(490px, calc(100vw - 44px));
     height: min(730px, calc(100dvh - 44px));
   }
-  .chat-message p { font-size: 16px; }
+  .chat-message .chat-bubble { font-size: 16px; }
 }
 
 /* VERSION MOBILE */
@@ -324,7 +324,7 @@
     margin: 12px 0;
   }
 
-  .chat-message p {
+  .chat-message .chat-bubble {
     max-width: 88%;
     padding: 11px 12px;
     font-size: 14px;
@@ -378,7 +378,7 @@
     height: calc(100dvh - 12px);
   }
 
-  .chat-message p { font-size: 13px; }
+  .chat-message .chat-bubble { font-size: 13px; }
   .chat-header__identity strong { font-size: 15px; }
 }
 
@@ -392,7 +392,7 @@
     border-radius: 15px;
   }
   .chat-header__identity strong { font-size: 15px; }
-  .chat-message p { font-size: 14px; }
+  .chat-message .chat-bubble { font-size: 14px; }
   .chat-suggestions { margin-left: 0; }
   .chat-disclaimer { font-size: 9px; }
 }
@@ -430,3 +430,18 @@
 @media (max-width: 600px) {
   .chat-launcher { left: 8px; bottom: 12px; width: 48px; height: 48px; }
 }
+
+/* Contenu mis en forme */
+.chat-message .chat-bubble { min-width: 0; }
+.chat-message--user .chat-bubble { white-space: pre-wrap; }
+.chat-message--model .chat-bubble { white-space: normal; }
+.chat-bubble > * { margin: 0; }
+.chat-bubble > * + * { margin-top: 0.6em; }
+.chat-bubble ul, .chat-bubble ol { padding-left: 1.3em; }
+.chat-bubble ul { list-style: disc; }
+.chat-bubble li + li { margin-top: 0.3em; }
+.chat-bubble li::marker { color: var(--accent); font-weight: 700; }
+.chat-bubble a { color: var(--accent); font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
+.chat-bubble pre { padding: 0.7em; overflow-x: auto; white-space: pre; color: #e5e7eb; background: #11161d; border-radius: 8px; font-size: 0.85em; }
+.chat-bubble code { font-family: ui-monospace, Consolas, monospace; }
+.chat-bubble.chat-typing { display: flex; }
