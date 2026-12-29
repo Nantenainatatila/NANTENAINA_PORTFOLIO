@@ -16,19 +16,24 @@ export default function Reveal({ children, delay = 0 }) {
       return;
     }
 
-    const observer = new IntersectionObserver(
+    // Apparaît quand le haut de l'élément dépasse de 80px le bas de l'écran
+    const entree = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect(); // une seule fois : pas de ré-animation
-        }
+        if (entry.isIntersecting) setVisible(true);
       },
-      // se déclenche quand le haut de l'élément dépasse de 80px le bas de l'écran
       { threshold: 0, rootMargin: "0px 0px -80px 0px" }
     );
+    // Se cache seulement une fois complètement sorti de l'écran (évite le clignotement)
+    const sortie = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setVisible(false);
+    });
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    entree.observe(el);
+    sortie.observe(el);
+    return () => {
+      entree.disconnect();
+      sortie.disconnect();
+    };
   }, []);
 
   return (
