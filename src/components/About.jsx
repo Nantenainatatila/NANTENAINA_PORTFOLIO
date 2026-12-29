@@ -15,17 +15,12 @@ export default function About() {
         <div className="about__text">
           <h2 className="section__title">À propos</h2>
           <p>
-            Actuellement , en portant une attention particulière à la clarté et à
-            l'accessibilité.
+            Développeur Full-Stack JavaScript, 
+            diplômé d'une licence en 2026, je conçois des applications avec React, 
+            Node.js et PostgreSQL. Pendant mon stage au MTEFOP, 
+            j'ai découvert les besoins concrets d'une administration.
           </p>
-          <p>
-            Ce qui me motive : transformer une idée en quelque chose que les
-            gens peuvent vraiment utiliser. J'aime apprendre de nouveaux outils
-            et travailler en équipe.
-          </p>
-          <p>
-            En dehors du code, j'aime la photo, la musique et les randonnées.
-          </p>
+          
         </div>
 
         <dl className="about__facts">
